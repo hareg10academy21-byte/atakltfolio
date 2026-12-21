@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique @db.VarChar(320)
+  passwordHash String
+  role         AdminRole @default(ADMIN)
+  sessions     AdminSession[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  expiresAt DateTime
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@index([adminId, expiresAt])
+}
+
+model Profile {
+  id        String @id @default(cuid())
+  name      String @default("Haregeweyn Ataklt") @db.VarChar(160)
+  headline  String @default("Software Engineer / Full-Stack Developer") @db.VarChar(240)
+  bio       String @default("4th-year Software Engineering student at Bahir Dar University, interested in full-stack development, AI, machine learning, and DevOps.")
+  location  String @default("Bahir Dar, Ethiopia") @db.VarChar(160)
+  email     String? @db.VarChar(320)
+  imageUrl  String?
+  imagePublicId String?
+  cvUrl     String?
+  cvPublicId String?
+  projects  Project[]
+  skills    Skill[]
+  experiences Experience[]
+  certificates Certificate[]
+  socialLinks SocialLink[]
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id          String @id @default(cuid())
+  title       String @db.VarChar(160)
+  slug        String @unique @db.VarChar(180)
+  summary     String @db.VarChar(500)
+  description String
+  category    String @db.VarChar(120)
+  status      String @default("In progress") @db.VarChar(80)
+  technologies String[]
+  githubUrl   String?
+  liveUrl     String?
+  imageUrl    String?
+  imagePublicId String?
+  featured    Boolean @default(false)
+  published   Boolean @default(false)
+  sortOrder   Int @default(0)
+  profileId   String
+  profile     Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  images      ProjectImage[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([published, featured, sortOrder])
+}
+
+model ProjectImage {
+  id        String @id @default(cuid())
+  url       String
+  publicId  String
+  alt       String @db.VarChar(240)
+  sortOrder Int @default(0)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@index([projectId, sortOrder])
+}
+
+model Skill {
+  id        String @id @default(cuid())
+  name      String @db.VarChar(120)
+  category  String @db.VarChar(120)
+  sortOrder Int @default(0)
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([profileId, name])
+  @@index([profileId, category, sortOrder])
+}
+
+model Experience {
+  id          String @id @default(cuid())
+  title       String @db.VarChar(180)
+  organization String @db.VarChar(180)
+  description String
+  location    String?
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean @default(false)
+  published   Boolean @default(false)
+  sortOrder   Int @default(0)
+  profileId   String
+  profile     Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([profileId, published, sortOrder])
+}
+
+model Certificate {
+  id          String @id @default(cuid())
+  title       String @db.VarChar(180)
+  issuer      String @db.VarChar(180)
+  description String?
+  issuedAt    DateTime?
+  credentialUrl String?
+  mediaUrl    String?
+  mediaPublicId String?
+  previewImageUrl String?
+  previewImagePublicId String?
+  published   Boolean @default(false)
+  sortOrder   Int @default(0)
+  profileId   String
+  profile     Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([profileId, published, sortOrder])
+}
+
+model ContactMessage {
+  id        String @id @default(cuid())
+  name      String @db.VarChar(160)
+  email     String @db.VarChar(320)
+  subject   String @db.VarChar(240)
+  message   String
+  isRead    Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([isRead, createdAt])
+  @@index([email])
+}
+
+model SocialLink {
+  id        String @id @default(cuid())
+  label     String @db.VarChar(80)
+  url       String
+  sortOrder Int @default(0)
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([profileId, label])
+  @@index([profileId, sortOrder])
+}
+
+model About {
+  id                  String   @id @default("main")
+  sectionLabel        String   @default("ABOUT ME") @db.VarChar(100)
+  sectionHeading      String   @default("Get to know me.") @db.VarChar(240)
+  shortIntroduction   String   @default("I am a Software Engineering student and Full-Stack Developer passionate about building practical technology solutions and exploring Artificial Intelligence and Machine Learning.")
+  biography           String   @default("I am a fourth-year Software Engineering student at Bahir Dar University with a strong interest in Full-Stack Development, Artificial Intelligence, Machine Learning, and Data Science.\n\nI enjoy turning ideas into practical software solutions and continuously improving my technical skills through hands-on projects, professional training, and collaborative development.\n\nThrough my learning journey with 10 Academy's KAIM program and GCI World 2026, I have gained experience working with Python, data analysis, machine learning, and software development. I have worked on projects involving fraud detection, insurance risk analytics, financial data analysis, and AI-powered applications.\n\nMy technical interests and tools include Python, JavaScript, React, Next.js, Node.js, PostgreSQL, SQL, Pandas, NumPy, Scikit-learn, Git, and GitHub.\n\nI am passionate about building useful technology, solving real-world problems, and continuously learning new tools and approaches.")
+  additionalBiography String?
+  professionalTitle   String   @default("Software Engineering Student | Full-Stack Developer") @db.VarChar(240)
+  education           String   @default("Bachelor's Degree in Software Engineering") @db.VarChar(240)
+  institution         String   @default("Bahir Dar University") @db.VarChar(240)
+  location            String   @default("Bahir Dar, Ethiopia") @db.VarChar(160)
+  interests           String[] @default(["Full-Stack Development", "Artificial Intelligence", "Machine Learning", "Data Science", "Software Engineering", "DevOps"])
+  highlights          String[] @default([])
+  careerGoals         String?
+  personalInterests   String?
+  imageUrl            String?
+  imagePublicId       String?
+  published           Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model SiteSettings {
+  id        String @id @default("main")
+  title     String @default("Haregeweyn Ataklt — Software Engineer")
+  description String @default("Portfolio of Haregeweyn Ataklt, Software Engineer and Full-Stack Developer.")
+  theme     String @default("dark")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Activity {
+  id        String @id @default(cuid())
+  action    String @db.VarChar(120)
+  entity    String @db.VarChar(120)
+  entityId  String?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
