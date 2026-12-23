@@ -1,42 +1,112 @@
-# Atakltfolio
+# Haregeweyn Ataklt Reda | Full-Stack Developer Portfolio
 
-Personal portfolio built with Next.js App Router, TypeScript, Tailwind CSS, Prisma, and PostgreSQL. The original Manus implementation is retained in `legacy-manus/` as a migration reference.
+Welcome to my personal portfolio! 👋
 
-## Requirements
+I'm **Haregeweyn Ataklt Reda**, a fourth-year Software Engineering student at **Bahir Dar University, Ethiopia**, and a Full-Stack Developer passionate about building modern web applications, exploring Artificial Intelligence and Machine Learning, and solving real-world problems through technology.
 
-- Node.js 22 LTS and npm
+## 🚀 About the Project
+
+This is my **full-stack personal developer portfolio**, built to showcase my technical skills, projects, professional experience, education, certifications, and development journey.
+
+Unlike a static portfolio, this application includes a **backend, database integration, authentication, and an Admin Dashboard** that allows me to manage portfolio content dynamically without manually editing the source code.
+
+The public website presents my professional profile, while the private admin dashboard provides content management capabilities.
+
+## ✨ Key Features
+
+### 🌐 Public Portfolio
+- Modern, responsive, and interactive user interface.
+- Light and dark appearance modes.
+- Animated hero section.
+- About Me and educational background.
+- Interactive technical skills showcase.
+- Dynamic projects portfolio.
+- Professional experience section.
+- Certificates and achievements.
+- Contact section with a functional contact form.
+- CV viewing and downloading.
+
+### 🔐 Admin Dashboard
+- Secure admin authentication.
+- Dashboard for managing portfolio content.
+- Create, edit, and delete projects.
+- Manage skills and technologies.
+- Manage professional experience.
+- Manage certificates and profile information.
+- Upload and manage portfolio images and CV.
+- Dynamic content updates connected to the database.
+
+### ⚙️ Backend and Database
+- REST API endpoints for application functionality.
+- PostgreSQL database integration.
+- Prisma ORM for database management.
+- Server-side authentication and protected admin routes.
+- Cloudinary integration for media management.
+
+## 🛠️ Technology Stack
+
+**Frontend**
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- JavaScript
+
+**Backend**
+- Next.js API Routes
+- Node.js
+- REST APIs
+
+**Database and ORM**
 - PostgreSQL
-- Optional Cloudinary account for profile/project/certificate media uploads
+- Prisma ORM
 
-## Local setup (Windows PowerShell)
+**Cloud and Media**
+- Cloudinary
 
-1. Install PostgreSQL and start its Windows service (Services app; the service is typically named `postgresql-x64-17`). In pgAdmin, create a database named `atakltfolio`, or use `psql` to run `CREATE DATABASE atakltfolio;`.
-2. Copy `.env.example` to `.env`. Set `DATABASE_URL` to your local PostgreSQL database, `ADMIN_EMAIL` to your email, `ADMIN_PASSWORD` to a unique password of at least 12 characters, and `AUTH_SECRET` to a random value of at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`.
-3. Run:
+**Development Tools**
+- Git
+- GitHub
+- VS Code
 
-```powershell
-npm install
-npx prisma validate
-npm run db:generate
-npm run db:deploy
-npm run db:seed-admin
-npm run dev
-```
+## 📂 Project Structure
 
-Use `npm run db:migrate` while developing schema changes. `db:deploy` applies existing migrations. The admin seed uses the local `.env` values and rejects placeholders; there is no public admin registration.
+The application is organized into frontend components, backend functionality, database configuration, and administrative features.
 
-The public site is [http://localhost:3000](http://localhost:3000). Admin login is [http://localhost:3000/admin/login](http://localhost:3000/admin/login); dashboard is [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard).
+- `app/` — Application pages, layouts, and API routes.
+- `components/` — Reusable UI components.
+- `prisma/` — Database schema and migrations.
+- `public/` — Static assets.
+- `lib/` — Shared utilities and application logic.
 
-## Cloudinary (optional)
+*Note: The exact structure may vary depending on the current project implementation.*
 
-Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` to the local `.env` from your Cloudinary dashboard, then restart the app. Keep the API secret server-only; never use a `NEXT_PUBLIC_` prefix for it. Supported uploads are JPEG, PNG, WebP, and PDF up to 5 MB.
+## 🎯 Project Purpose
 
-## Checks
+I built this portfolio to establish my professional online presence, demonstrate my full-stack development capabilities, and create a centralized platform where I can showcase and manage my work.
 
-```powershell
-npm run typecheck
-npm run lint
-npm run build
-```
+It also reflects my interest in building applications that combine attractive user interfaces, reliable backend systems, database management, and practical functionality.
 
-See [FINAL-IMPLEMENTATION-REPORT.md](FINAL-IMPLEMENTATION-REPORT.md) for current verification status, database setup details, and remaining integration checks. Never commit `.env` or share its values in chat.
+## 🌱 About Me
+
+I'm continuously improving my skills in:
+
+- Full-Stack Web Development
+- Artificial Intelligence and Machine Learning
+- Data Science and Analytics
+- DevOps and Cloud Computing
+- Software Engineering and System Design
+
+My goal is to grow as a software engineer, gain valuable industry experience, collaborate with other developers, and build technology that makes a meaningful impact.
+
+## 📬 Connect With Me
+
+- **GitHub:** [HAREGEWEYN-ATAKLT](https://github.com/HAREGEWEYN-ATAKLT)
+- **LinkedIn:** [Haregeweyn Ataklt Reda](https://www.linkedin.com/in/haregeweyn-ataklt-reda-79b412394/)
+- **Location:** Bahir Dar, Ethiopia
+
+---
+
+⭐ Thank you for visiting my repository!
+
+Feel free to explore the project and learn more about my work.
