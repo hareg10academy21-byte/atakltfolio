@@ -5,13 +5,13 @@ import { useState } from "react";
 import { ArrowUpRight, BookOpenText, BriefcaseBusiness, FolderKanban, GraduationCap, LayoutDashboard, LogOut, Mail, Menu, Moon, Settings2, Sun, UserRound, Wrench, X } from "lucide-react";
 import { useTheme } from "@/components/shared/ThemeProvider";
 
-export type AdminArea = "Overview" | "Profile" | "About" | "Projects" | "Skills" | "Experience" | "Certificates" | "Messages" | "Settings";
+export type AdminArea = "Overview" | "Profile" | "About" | "Projects" | "Skills" | "Experience" | "Certificates" | "Messages" | "Import Data" | "Settings";
 const nav: { label: AdminArea; icon: typeof LayoutDashboard }[] = [
   { label: "Overview", icon: LayoutDashboard }, { label: "Profile", icon: UserRound }, { label: "About", icon: BookOpenText },
   { label: "Projects", icon: FolderKanban }, { label: "Skills", icon: Wrench }, { label: "Experience", icon: BriefcaseBusiness },
-  { label: "Certificates", icon: GraduationCap }, { label: "Messages", icon: Mail }, { label: "Settings", icon: Settings2 },
+  { label: "Certificates", icon: GraduationCap }, { label: "Messages", icon: Mail }, { label: "Import Data", icon: FolderKanban }, { label: "Settings", icon: Settings2 },
 ];
-const paths: Record<AdminArea, string> = { Overview: "/admin/dashboard", Profile: "/admin/dashboard?tab=Profile", About: "/admin/about", Projects: "/admin/dashboard?tab=Projects", Skills: "/admin/dashboard?tab=Skills", Experience: "/admin/dashboard?tab=Experience", Certificates: "/admin/dashboard?tab=Certificates", Messages: "/admin/dashboard?tab=Messages", Settings: "/admin/dashboard?tab=Settings" };
+const paths: Record<AdminArea, string> = { Overview: "/admin/dashboard", Profile: "/admin/dashboard?tab=Profile", About: "/admin/about", Projects: "/admin/dashboard?tab=Projects", Skills: "/admin/dashboard?tab=Skills", Experience: "/admin/dashboard?tab=Experience", Certificates: "/admin/dashboard?tab=Certificates", Messages: "/admin/dashboard?tab=Messages", "Import Data": "/admin/import", Settings: "/admin/dashboard?tab=Settings" };
 
 type Props = { email: string; active: AdminArea; children: React.ReactNode; onNavigate?: (area: AdminArea) => void; onSignOut?: () => void | Promise<void> };
 export default function AdminShell({ email, active, children, onNavigate, onSignOut }: Props) {
