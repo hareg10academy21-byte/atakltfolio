@@ -1,13 +1,14 @@
 "use client";
 import MediaUpload from "@/components/admin/MediaUpload";
 import ProfileEditor from "@/components/admin/ProfileEditor";
+import PortfolioImport from "@/components/admin/PortfolioImport";
 import Image from "next/image";
 import AdminShell, { type AdminArea } from "@/components/admin/AdminShell";
 import { useEffect, useState } from "react";
 type Tab=Exclude<AdminArea,"About">;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row=Record<string,any>;
-const tabs:Tab[]=["Overview","Profile","Projects","Skills","Experience","Certificates","Messages","Settings"];
+const tabs:Tab[]=["Overview","Profile","Projects","Skills","Experience","Certificates","Messages","Import Data","Settings"];
 async function api(url:string,method="GET",data?:unknown){const res=await fetch(url,{method,headers:{"Content-Type":"application/json"},...(data?{body:JSON.stringify(data)}:{})});const value=await res.json().catch(()=>({}));if(!res.ok){const issue=value.details?.[0];const detail=issue?.field?` (${issue.field}: ${issue.message})`:"";throw new Error(`${value.error||"Request failed"}${detail}`);}return value;}
 export default function Dashboard({email,initialTab}:{email:string;initialTab?:string}){const [tab,setTab]=useState<Tab>(()=>initialTab&&tabs.includes(initialTab as Tab)?initialTab as Tab:"Overview");const [stats,setStats]=useState<Row>({});const [rows,setRows]=useState<Row[]>([]);const [settings,setSettings]=useState<Row>({title:"",description:"",theme:"dark"});const [error,setError]=useState("");const [ok,setOk]=useState("");const [query,setQuery]=useState("");const [projectQuery,setProjectQuery]=useState("");const [projectCategory,setProjectCategory]=useState("All categories");const [form,setForm]=useState<Row>({});const [editId,setEditId]=useState<string|null>(null);const [saving,setSaving]=useState(false);const projectCategories=Array.from(new Set(rows.map(row=>row.category).filter(Boolean))) as string[];const visibleRows=tab==="Projects"?rows.filter(row=>(projectCategory==="All categories"||row.category===projectCategory)&&`${row.title} ${row.category} ${row.technologies??""}`.toLowerCase().includes(projectQuery.toLowerCase())):rows;
  async function load(){setError("");try{if(tab==="Overview"){setStats(await api("/api/admin/overview"));}else if(tab==="Settings"){setSettings(await api("/api/settings")??{title:"",description:"",theme:"dark"});}else if(tab==="Messages"){setRows(await api(`/api/admin/messages?q=${encodeURIComponent(query)}`));}else if(["Projects","Skills","Experience","Certificates"].includes(tab)){const key=tab.toLowerCase();setRows(await api(`/api/${key}`));}}catch(e){setError(e instanceof Error?e.message:"Could not load data");}}
