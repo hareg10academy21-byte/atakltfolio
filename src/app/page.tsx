@@ -37,6 +37,7 @@ export default async function HomePage() {
       title: item.title,
       organization: item.organization,
       description: item.description,
+      location: item.location,
       startDate: item.startDate.toISOString(),
       endDate: item.endDate?.toISOString() ?? null,
       current: item.current,
